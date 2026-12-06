@@ -247,7 +247,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-md">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-xs">
             <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Har Appointment Business Ke Liye Ready</h2>
-            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sirf salon nahi — jahan bhi line lagti hai wahan bikega</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-sm">
             <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm">
@@ -685,8 +684,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- Right 7 cols: Buyer Form & Payment Actions -->
+          <!-- Right 7 cols: Buyer Form & UPI-First Payment Actions -->
           <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between bg-secondary-container/70 border border-secondary/30 rounded-md px-gutter-md py-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">UPI Recommended (0% Extra Fee • Instant Verification)</span>
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
               <label class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Your Name *</span>
@@ -700,19 +706,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
               <button id="btn-cashfree" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-xl py-gutter-md rounded bg-primary text-on-primary hover:opacity-95">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pay ₹4,999 (Cashfree / UPI)</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pay ₹4,999 via UPI (Recommended)</span>
               </button>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
-                <a id="btn-upi-direct" href="upi://pay?pa=droiddev@okaxis&amp;pn=Droid%20Dev%20Solutions&amp;am=4999&amp;cu=INR&amp;tn=VIP%20Booking%20System%20Source" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] w-full px-gutter-md py-gutter-sm rounded border border-primary text-primary bg-primary-container/40 hover:bg-primary-container">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">Direct UPI App</span>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+                <a id="btn-upi-direct" href="upi://pay?pa=droiddev@okaxis&amp;pn=Droid%20Dev%20Solutions&amp;am=4999&amp;cu=INR&amp;tn=VIP%20Booking%20System%20Source" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] w-full px-gutter-sm py-gutter-sm rounded border border-primary text-primary bg-primary-container/40 hover:bg-primary-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Open UPI App</span>
                 </a>
 
-                <a id="btn-wa-support" href="https://wa.me/917905502714?text=Hi%20Droid%20Dev%20Solutions%2C%20maine%20%E2%82%B94999%20payment%20kar%20diya%20hai.%20Please%20send%20source%20code." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] w-full px-gutter-md py-gutter-sm rounded bg-whatsapp text-on-whatsapp hover:opacity-95">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">WhatsApp: +91 79055 02714</span>
+                <button id="btn-copy-upi" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] w-full px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                  <span id="copy-upi-label" data-design-text-token="label-md" class="font-label text-label-md">Copy UPI ID</span>
+                </button>
+
+                <a id="btn-wa-support" href="https://wa.me/917905502714?text=Hi%20Droid%20Dev%20Solutions%2C%20maine%20%E2%82%B94999%20UPI%20payment%20kar%20diya%20hai.%20Please%20send%20source%20code." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] w-full px-gutter-sm py-gutter-sm rounded bg-whatsapp text-on-whatsapp hover:opacity-95">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">WhatsApp Support</span>
                 </a>
               </div>
             </div>
@@ -749,11 +760,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      // CASHFREE_CONFIG: Replace this URL with your real Cashfree Payment Link / Order API endpoint
-      var CASHFREE_PAYMENT_LINK = 'https://payments.cashfree.com/links/YOUR_REAL_CASHFREE_LINK';
+      // CASHFREE_PG_CONFIG: Use your Cashfree App ID + Backend Order API (creates dynamic payment_session_id for any buyer)
+      var CASHFREE_CONFIG = {
+        mode: 'production', // 'sandbox' or 'production'
+        appId: '1255091bbc093eae373badd237c1905521',
+        createOrderApi: '/api/cashfree/create-order', // Backend uses App ID + Secret Key to return { payment_session_id }
+        upiId: '7905502714@ybl',
+        amount: 4999
+      };
       var WHATSAPP_NUMBER = '917905502714';
 
       var btnCashfree = document.getElementById('btn-cashfree');
+      var btnCopyUpi = document.getElementById('btn-copy-upi');
+      var copyUpiLabel = document.getElementById('copy-upi-label');
       var statusEl = document.getElementById('checkout-status');
       var nameInput = document.getElementById('buyer-name');
       var phoneInput = document.getElementById('buyer-phone');
@@ -762,12 +781,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function updateWaLink() {
         var name = (nameInput.value || 'Customer').trim();
         var phone = (phoneInput.value || '').trim();
-        var msg = 'Hi Droid Dev Solutions, mera naam ' + name + ' (' + phone + ') hai. Maine ₹4,999 VIP Booking System ke liye payment kiya hai.';
+        var msg = 'Hi Droid Dev Solutions, mera naam ' + name + ' (' + phone + ') hai. Maine ₹4,999 VIP Booking System ke liye UPI payment kiya hai.';
         waBtn.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
       }
 
       nameInput.addEventListener('input', updateWaLink);
       phoneInput.addEventListener('input', updateWaLink);
+
+      if (btnCopyUpi) {
+        btnCopyUpi.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(CASHFREE_CONFIG.upiId);
+          }
+          copyUpiLabel.textContent = 'Copied: ' + CASHFREE_CONFIG.upiId;
+          setTimeout(function () { copyUpiLabel.textContent = 'Copy UPI ID'; }, 2500);
+        });
+      }
 
       btnCashfree.addEventListener('click', function () {
         var name = nameInput.value.trim();
@@ -778,9 +807,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
         updateWaLink();
-        statusEl.textContent = 'Cashfree gateway ready hai! Live karne ke liye CASHFREE_PAYMENT_LINK replace karein.';
+        // Dynamic Cashfree PG Order Session (UPI-Only) — no static phone number needed:
+        // fetch(CASHFREE_CONFIG.createOrderApi, { method: 'POST', body: JSON.stringify({ name, phone, amount: 4999, payment_methods: 'upi' }) })
+        //   .then(r => r.json()).then(data => Cashfree({ mode: CASHFREE_CONFIG.mode }).checkout({ paymentSessionId: data.payment_session_id }));
+        statusEl.textContent = 'UPI Order ready (' + name + ' • ' + phone + '). Backend par Cashfree App ID + Secret Key connect karein ya Direct UPI App use karein.';
         statusEl.classList.remove('hidden');
-        // In production, uncomment: window.location.href = CASHFREE_PAYMENT_LINK;
       });
 
       // FOMO Countdown Timer
