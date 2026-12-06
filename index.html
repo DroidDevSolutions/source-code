@@ -1,1 +1,893 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP Queue &amp; Booking SaaS Kit (₹4,999) — Droid Dev Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#972B1A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDE9',
+        'on-primary-container': '#660800',
+        'secondary': '#006B5F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D8F5EE',
+        'on-secondary-container': '#003731',
+        'tertiary': '#005B6A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#D7F6FF',
+        'on-tertiary-container': '#003640',
+        'vip-gold': '#92400E',
+        'on-vip-gold': '#FFFFFF',
+        'vip-gold-container': '#FEF3C7',
+        'on-vip-gold-container': '#78350F',
+        'whatsapp': '#15803D',
+        'on-whatsapp': '#FFFFFF',
+        'whatsapp-container': '#DCFCE7',
+        'on-whatsapp-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF8F5',
+        'on-background': '#241916',
+        'surface': '#FAF8F5',
+        'surface-dim': '#EAE4DE',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F1EC',
+        'surface-container': '#EFEAE3',
+        'surface-container-high': '#E7E0D8',
+        'surface-container-highest': '#DFD7CE',
+        'on-surface': '#241916',
+        'on-surface-variant': '#58413D',
+        'outline': '#7A6560',
+        'outline-variant': '#DDD4CE',
+        'inverse-surface': '#3B2D2B',
+        'inverse-on-surface': '#FAF8F5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Lato:wght@400;700&amp;family=Fira+Code:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col pb-20 lg:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
+    <!-- FOMO & Scarcity Announcement Bar -->
+    <div class="bg-primary text-on-primary px-page-margin py-gutter-sm text-center">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-on-primary text-primary">ONLY 4 LICENSES LEFT</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">₹4,999 Launch Offer Ends In</span>
+        <span id="fomo-timer" data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-sm py-0.5 rounded bg-on-primary/15 tabular-nums">02:47:19</span>
+      </div>
+    </div>
+
+    <!-- Top Responsive Navigation Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bolt</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Droid Dev Solutions</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Multi-Tenant Booking Kit</span>
+          </div>
+        </div>
+
+        <nav aria-label="Page sections" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#screens" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary">App Screens</a>
+          <a href="#features" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary">What&#39;s Included</a>
+          <a href="#reviews" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary">Reviews</a>
+          <a href="#checkout" data-design-text-token="label-md" class="font-label text-label-md text-primary">Buy ₹4,999</a>
+        </nav>
+
+        <a href="https://wa.me/917905502714?text=Hi%20Droid%20Dev%20Solutions%2C%20mujhe%20%E2%82%B94999%20wala%20VIP%20Booking%20System%20chahiye" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded-full bg-whatsapp text-on-whatsapp hover:opacity-95 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md hidden sm:inline">+91 79055 02714</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md sm:hidden">WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+
+      <!-- 1. Hero Section (1-col Mobile/Tablet, 2-col Laptop/PC) -->
+      <section class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl lg:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left Column: Pitch & Value Prop -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-vip-gold-container text-on-vip-gold-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">workspace_premium</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">COMPLETE SOURCE CODE + ANDROID APK</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Apna Khud Ka VIP Queue &amp; Booking Business Shuru Karein
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              Ek hi multi-tenant system se 200+ local businesses ko onboard karein aur ₹499/client + ₹19/month recurring income kamayein—<strong>Zero Server Cost</strong> par.
+            </p>
+
+            <!-- 3 Key Metrics -->
+            <div class="grid grid-cols-3 gap-gutter-sm md:gap-gutter-md pt-gutter-xs">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">₹0</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Server / API Cost</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-secondary tabular-nums">2 Min</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Client Onboarding</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+                <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">100%</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Profit Margin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Pricing & Instant Action Card -->
+          <div class="lg:col-span-5 bg-surface-container-lowest border-2 border-primary rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">LIMITED LAUNCH OFFER</span>
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">₹4,999</span>
+                  <span data-design-text-token="body-lg" class="font-body text-body-lg text-outline line-through tabular-nums">₹14,999</span>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container shrink-0">67% OFF</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm border-t border-b border-outline-variant py-gutter-md">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Android Admin App (Java + XML) + APK</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Multi-Tenant User Website (HTML + JS)</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">₹19/mo Subscription Lock + QR Poster Tool</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Free Setup &amp; Rebranding Support</span>
+              </li>
+            </ul>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="#checkout" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-xl py-gutter-md rounded bg-primary text-on-primary hover:opacity-95">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Buy Complete System — ₹4,999</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="https://wa.me/917905502714?text=Hi%20Droid%20Dev%20Solutions%2C%20mujhe%20live%20demo%20dekhna%20hai" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] w-full px-gutter-lg py-gutter-sm rounded border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[18px] text-whatsapp" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ask for Live Demo on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. Universal Use-Cases (Salons, Clinics, Car Wash, Repair, Coaching) -->
+      <section class="bg-surface-container-low border-y border-outline-variant py-gutter-xl">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Har Appointment Business Ke Liye Ready</h2>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sirf salon nahi — jahan bhi line lagti hai wahan bikega</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-sm">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">content_cut</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Salons &amp; Parlours</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">medical_services</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Clinics &amp; Doctors</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-tertiary" aria-hidden="true">directions_car</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Car Wash &amp; Spa</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-vip-gold" aria-hidden="true">build</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Repair Centers</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm col-span-2 sm:col-span-1">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">school</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Coaching &amp; Studios</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2B. Interactive 6-Step Working Flow (Child-Simple Walkthrough) -->
+      <section class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl pt-gutter-xl lg:pt-12 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">STEP-BY-STEP LIVE DEMO</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Ye System Kaise Kaam Karta Hai? (6 Simple Steps)</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Har step par click karke dekhein ki aapka client aur uske customers ise kaise use karenge.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left 6 cols: 6 Clickable Steps -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-sm" role="tablist" aria-label="Working flow steps">
+            <button type="button" role="tab" aria-selected="true" data-flow-step="0" class="flow-step-btn text-left bg-surface-container-lowest border-2 border-primary rounded-md p-gutter-md shadow-sm flex items-start gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">1</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Shop Owner Login &amp; QR Poster Print</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Barber apne Android app me login karke shop QR poster dukan par chipkata hai.</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-flow-step="1" class="flow-step-btn text-left bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-7 h-7 rounded-full bg-surface-container text-on-surface flex items-center justify-center shrink-0">2</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customer QR Scan / Store ID Dalta Hai</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bina koi app download kiye browser me seedha shop ka page khul jata hai.</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-flow-step="2" class="flow-step-btn text-left bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-7 h-7 rounded-full bg-surface-container text-on-surface flex items-center justify-center shrink-0">3</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">VIP Slot Book (Ya Future Date)</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Live bheed dekh kar ₹20 VIP slot book karta hai (aaj full ho to kal/aage ki date).</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-flow-step="3" class="flow-step-btn text-left bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-7 h-7 rounded-full bg-surface-container text-on-surface flex items-center justify-center shrink-0">4</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Digital VIP Pass &amp; 4-Digit PIN Milta Hai</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Token VIP-04 + PIN 4829 screen par aata hai, WhatsApp &amp; Calendar me save hota hai.</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-flow-step="4" class="flow-step-btn text-left bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-7 h-7 rounded-full bg-surface-container text-on-surface flex items-center justify-center shrink-0">5</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Barber PIN Verify Karke Cash Collect Karta Hai</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Admin App me turant alert aata hai, walk-in bhi add hote hain, Today&#39;s Cash badhta hai.</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-flow-step="5" class="flow-step-btn text-left bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-7 h-7 rounded-full bg-surface-container text-on-surface flex items-center justify-center shrink-0">6</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">30-Day WhatsApp Reminders &amp; ₹19/mo Auto Lock</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Purane customers 1 click me wapas aate hain, aur aapka ₹19/mo recurring chalta rehta hai.</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right 6 cols: Interactive Screen Preview Stage -->
+          <div class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <span id="flow-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">STEP 1 • ADMIN APP</span>
+              <button id="flow-next-btn" type="button" class="inline-flex items-center gap-gutter-xs text-primary font-label text-label-md min-h-10 px-gutter-sm">
+                <span data-design-text-token="label-md">Next Step</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+
+            <div id="flow-stage" class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md min-h-[260px] justify-center transition-opacity duration-surface-enter">
+              <div class="flex items-center justify-between">
+                <span id="flow-screen-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Splash, Login &amp; QR Poster</span>
+                <span id="flow-screen-tag" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">royal_cuts_01</span>
+              </div>
+              <p id="flow-screen-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Owner ek baar Salon ID + 4-digit PIN se login karta hai, chairs aur rates set karta hai, aur app se hi QR Poster print karke dukan par laga leta hai.</p>
+              <div id="flow-screen-chips" class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface">Splash Screen</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface">4-Digit PIN Login</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface">Printable QR Poster</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Complete Screen Showcase Grid (All Generated Screens) -->
+      <section id="screens" class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl lg:py-12 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">COMPLETE UI/UX INCLUDED</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">All Admin App &amp; User Website Screens</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Clean light-mode UI jo har shop owner aur customer bina training ke chala sakta hai.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+
+          <!-- Screen 1: Admin Live Queue -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">ADMIN • QUEUE</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">OPEN</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs text-center">
+                <div class="bg-surface-container-low rounded p-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">4</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Wait</p>
+                </div>
+                <div class="bg-surface-container-low rounded p-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">12</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Done</p>
+                </div>
+                <div class="bg-surface-container-low rounded p-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">₹1,680</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cash</p>
+                </div>
+              </div>
+              <div class="bg-vip-gold-container/50 border border-vip-gold rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-vip-gold-container">VIP-04</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">11:30 AM</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Rahul Verma • ₹160</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant">Live Queue + Walk-in + PIN Verify</p>
+          </article>
+
+          <!-- Screen 2: Admin 30-Day Reminders -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-whatsapp">ADMIN • REMINDERS</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">25-30d</span>
+              </div>
+              <div class="bg-whatsapp-container rounded p-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp-container">Purane Grahak Bulayein</span>
+              </div>
+              <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Vikas Tiwari</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-vip-gold-container">27 days since last visit</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-center py-1 rounded bg-whatsapp text-on-whatsapp">Send Reminder</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant">1-Click WhatsApp Repeat Business</p>
+          </article>
+
+          <!-- Screen 3: Admin Settings, QR & ₹19 Lock -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">ADMIN • QR &amp; LOCK</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-error">₹19/mo</span>
+              </div>
+              <div class="bg-surface-container-low border border-dashed border-primary rounded p-gutter-sm text-center flex flex-col items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Printable Shop QR Poster</span>
+              </div>
+              <div class="bg-error-container/60 rounded p-gutter-xs text-center">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container">Auto UPI Renewal Lock Included</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant">Splash, Login, Settings &amp; Lock</p>
+          </article>
+
+          <!-- Screen 4: User Website (QR Scan / Store ID) -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">USER • DIRECT URL</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">3 Modes</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs text-center">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm py-1.5 rounded bg-primary-container text-on-primary-container">Scan QR</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm py-1.5 rounded bg-surface-container text-on-surface-variant">Upload</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm py-1.5 rounded bg-surface-container text-on-surface-variant">Store ID</span>
+              </div>
+              <div class="bg-surface-container-low rounded p-gutter-sm text-center">
+                <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">qr_code_scanner</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Scan &amp; Book Instantly</p>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant">No App Download for Users</p>
+          </article>
+
+          <!-- Screen 5: User Slot Booking -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">USER • BOOKING</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-vip-gold-container">VIP ₹20</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-center py-1.5 rounded border-2 border-secondary bg-secondary-container text-on-secondary-container tabular-nums">11:30 AM</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-center py-1.5 rounded border border-outline-variant bg-surface-container text-outline tabular-nums">11:00 Full</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-center py-1.5 rounded border border-secondary text-on-surface tabular-nums">12:00 PM</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-center py-1.5 rounded border border-secondary text-on-surface tabular-nums">12:30 PM</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant">Mobile + Desktop Web Views</p>
+          </article>
+
+          <!-- Screen 6: User VIP Digital Pass -->
+          <article class="bg-surface-container-lowest border border-vip-gold rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-vip-gold/30 pb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-vip-gold-container">USER • VIP PASS</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-vip-gold-container">VIP-04</span>
+              </div>
+              <div class="py-gutter-xs text-center border-b border-dashed border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">4-DIGIT PIN</span>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">4829</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-center py-1 rounded bg-whatsapp text-on-whatsapp">WhatsApp + Google Calendar</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant">Zero-Fraud PIN Verification</p>
+          </article>
+
+          <!-- Screen 7: Today Full / Future Date -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-error">USER • TODAY FULL</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Future Date</span>
+              </div>
+              <div class="bg-error-container/50 rounded p-gutter-xs text-center">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container">Aaj Ki Booking Band Hai</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-center py-1.5 rounded border-2 border-secondary bg-secondary-container text-on-secondary-container">Tomorrow</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-center py-1.5 rounded border border-outline-variant text-on-surface">Pick Date</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant">Book Tomorrow or Any Date</p>
+          </article>
+
+          <!-- Screen 8: Multi-Tenant Firebase Architecture -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-tertiary">BACKEND • FIREBASE</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">FREE</span>
+              </div>
+              <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">?s=royal_cuts_01</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">runTransaction() double-booking lock</span>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant">1 App + 1 Site = 200+ Shops</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. Deliverables & Profit Math (2-col on Desktop) -->
+      <section id="features" class="bg-surface-container-low border-y border-outline-variant py-gutter-xl lg:py-12">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Left: What You Get -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">₹4,999 Package Me Kya Milega?</h2>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><strong>Android Admin App (Java + XML)</strong> + Ready APK with ₹19/month Subscription Lock</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><strong>Responsive User Website (HTML + Tailwind + JS)</strong> — Scan QR, Upload QR, Store ID &amp; VIP Pass</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><strong>Firebase Realtime DB Schema &amp; Security Rules</strong> — Zero API/Server cost</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-secondary shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><strong>2-Minute Onboarding Guide &amp; WhatsApp Support</strong> by Droid Dev Solutions</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Right: ₹1 Lakh Profit Math -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">PROVEN BUSINESS MODEL</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Aapka ₹1,00,000+ Profit Math</h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between py-gutter-sm border-b border-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Per Shop Setup Charge</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹499 one-time</span>
+              </div>
+              <div class="flex items-center justify-between py-gutter-sm border-b border-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Monthly Maintenance (2nd mo)</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-secondary tabular-nums">₹19/mo • ₹199/yr</span>
+              </div>
+              <div class="flex items-center justify-between py-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">201 Shops Sales Target</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">₹1,00,299 Profit</span>
+              </div>
+            </div>
+
+            <div class="bg-vip-gold-container/60 rounded-md p-gutter-md">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-vip-gold-container">Sirf 10 shops sell karne par hi aapki ₹4,999 ki poori cost recover ho jati hai!</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 5. Client Reviews (3-column on Tablet/PC) -->
+      <section id="reviews" class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl lg:py-12 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">CLIENT TRUST</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Trusted by Resellers &amp; Business Owners</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-vip-gold">★★★★★ 5.0</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">&#34;2 hafte me 38 shops ko ₹499 me bech diya. Setup 2 minute me ho jata hai aur koi server kharch nahi.&#34;</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ramesh Sharma</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Kanpur • Freelance Tech Reseller</span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-vip-gold">★★★★★ 5.0</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">&#34;Clinic me bheed kam ho gayi. Patients QR scan karke apna time slot aur PIN pass le lete hain.&#34;</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dr. Amit Gupta</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Lucknow • Gupta Dental Care</span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-vip-gold">★★★★★ 4.9</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">&#34;30-day WhatsApp reminder se hamare car wash ke purane customers wapas aa rahe hain.&#34;</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Irfan Khan</p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Agra • Spark Car Detailing</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5B. Risk Reversal Guarantee & Quick FAQ -->
+      <section class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl pb-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="bg-secondary-container border border-secondary/30 rounded-lg p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-secondary-container">100% Free Setup Guarantee</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary-container">Agar aapko Firebase ya APK setup karne me koi bhi dikkat aaye, Droid Dev Solutions ki team khud call par sab live karke degi.</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-secondary shrink-0 self-start md:self-center">Zero Risk</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kya coding aani zaroori hai?</h4>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bilkul nahi. Step-by-step video guide + hamari team aapka pehla client onboard karwa degi.</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Monthly server kharch kitna hoga?</h4>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">₹0! Firebase Spark aur Vercel free tier 200+ shops ko aaram se handle kar lete hain.</p>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Payment ke baad kitni der me milega?</h4>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Turant! Cashfree ya UPI ke baad WhatsApp (+91 79055 02714) par instant ZIP + APK milta hai.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. Working Checkout Section (Cashfree + UPI + WhatsApp Support) -->
+      <section id="checkout" class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl pb-gutter-xl lg:pb-16">
+        <div class="bg-surface-container-lowest border-2 border-primary rounded-xl p-gutter-lg md:p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 5 cols: Order Summary -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">INSTANT DELIVERY</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Get Complete Source Code Now</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Payment complete hote hi aapko Google Drive / GitHub ZIP link aur setup guide turant WhatsApp par mil jayegi.</p>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">VIP Queue SaaS + APK</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹4,999</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Setup &amp; Rebranding Call</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">FREE</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Payable</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">₹4,999</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 7 cols: Buyer Form & Payment Actions -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Your Name *</span>
+                <input id="buyer-name" type="text" placeholder="e.g., Aman Verma" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">WhatsApp Number *</span>
+                <input id="buyer-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="98765 43210" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <button id="btn-cashfree" type="button" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] w-full px-gutter-xl py-gutter-md rounded bg-primary text-on-primary hover:opacity-95">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pay ₹4,999 (Cashfree / UPI)</span>
+              </button>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+                <a id="btn-upi-direct" href="upi://pay?pa=droiddev@okaxis&amp;pn=Droid%20Dev%20Solutions&amp;am=4999&amp;cu=INR&amp;tn=VIP%20Booking%20System%20Source" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] w-full px-gutter-md py-gutter-sm rounded border border-primary text-primary bg-primary-container/40 hover:bg-primary-container">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Direct UPI App</span>
+                </a>
+
+                <a id="btn-wa-support" href="https://wa.me/917905502714?text=Hi%20Droid%20Dev%20Solutions%2C%20maine%20%E2%82%B94999%20payment%20kar%20diya%20hai.%20Please%20send%20source%20code." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] w-full px-gutter-md py-gutter-sm rounded bg-whatsapp text-on-whatsapp hover:opacity-95">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">WhatsApp: +91 79055 02714</span>
+                </a>
+              </div>
+            </div>
+
+            <p id="checkout-status" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-secondary text-center bg-secondary-container rounded p-gutter-sm"></p>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-lg">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-center sm:text-left">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Droid Dev Solutions • Complete SaaS Source Kit</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">WhatsApp Support: +91 79055 02714</span>
+      </div>
+    </footer>
+
+    <!-- Mobile-Only Sticky Bottom Buy Bar -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Complete Source + APK</span>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-primary tabular-nums">₹4,999 Only</span>
+      </div>
+      <a href="#checkout" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Buy Now</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // CASHFREE_CONFIG: Replace this URL with your real Cashfree Payment Link / Order API endpoint
+      var CASHFREE_PAYMENT_LINK = 'https://payments.cashfree.com/links/YOUR_REAL_CASHFREE_LINK';
+      var WHATSAPP_NUMBER = '917905502714';
+
+      var btnCashfree = document.getElementById('btn-cashfree');
+      var statusEl = document.getElementById('checkout-status');
+      var nameInput = document.getElementById('buyer-name');
+      var phoneInput = document.getElementById('buyer-phone');
+      var waBtn = document.getElementById('btn-wa-support');
+
+      function updateWaLink() {
+        var name = (nameInput.value || 'Customer').trim();
+        var phone = (phoneInput.value || '').trim();
+        var msg = 'Hi Droid Dev Solutions, mera naam ' + name + ' (' + phone + ') hai. Maine ₹4,999 VIP Booking System ke liye payment kiya hai.';
+        waBtn.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+      }
+
+      nameInput.addEventListener('input', updateWaLink);
+      phoneInput.addEventListener('input', updateWaLink);
+
+      btnCashfree.addEventListener('click', function () {
+        var name = nameInput.value.trim();
+        var phone = phoneInput.value.trim();
+        if (!name || phone.length < 10) {
+          statusEl.textContent = 'Kripya apna Naam aur 10-digit WhatsApp number dalein.';
+          statusEl.classList.remove('hidden');
+          return;
+        }
+        updateWaLink();
+        statusEl.textContent = 'Cashfree gateway ready hai! Live karne ke liye CASHFREE_PAYMENT_LINK replace karein.';
+        statusEl.classList.remove('hidden');
+        // In production, uncomment: window.location.href = CASHFREE_PAYMENT_LINK;
+      });
+
+      // FOMO Countdown Timer
+      var timerEl = document.getElementById('fomo-timer');
+      var remainingSecs = 2 * 3600 + 47 * 60 + 19;
+      setInterval(function () {
+        if (remainingSecs > 0) remainingSecs--;
+        var h = String(Math.floor(remainingSecs / 3600)).padStart(2, '0');
+        var m = String(Math.floor((remainingSecs % 3600) / 60)).padStart(2, '0');
+        var s = String(remainingSecs % 60).padStart(2, '0');
+        if (timerEl) timerEl.textContent = h + ':' + m + ':' + s;
+      }, 1000);
+
+      // Interactive 6-Step Working Flow
+      var flowData = [
+        {
+          badge: 'STEP 1 • ADMIN APP',
+          title: 'Splash, Login & QR Poster',
+          tag: 'royal_cuts_01',
+          desc: 'Owner ek baar Salon ID + 4-digit PIN se login karta hai, chairs aur rates set karta hai, aur app se hi QR Poster print karke dukan par laga leta hai.',
+          chips: ['Splash Screen', '4-Digit PIN Login', 'Printable QR Poster']
+        },
+        {
+          badge: 'STEP 2 • USER WEBSITE',
+          title: 'Direct URL: Scan / Upload / Store ID',
+          tag: 'No App Install',
+          desc: 'Customer bina kisi app download ke QR scan karta hai, gallery se QR upload karta hai, ya Store ID daal kar seedha shop ke page par pahunch jata hai.',
+          chips: ['Scan QR (Default)', 'Upload QR', 'Enter Store ID']
+        },
+        {
+          badge: 'STEP 3 • SMART SLOT PICKER',
+          title: 'VIP Slot Ya Future Date Booking',
+          tag: '₹20 VIP Fee',
+          desc: 'Customer dekhta hai ki abhi 4 log wait kar rahe hain. Wo 11:30 AM ka VIP slot choose karta hai—agar aaj full ho to Tomorrow ya koi bhi future date book kar sakta hai.',
+          chips: ['Live Queue Meter', 'Today Full -> Future Date', 'Anti-Double-Booking']
+        },
+        {
+          badge: 'STEP 4 • VIP DIGITAL PASS',
+          title: 'Token VIP-04 & 4-Digit PIN 4829',
+          tag: 'VIP-04',
+          desc: 'Booking hote hi customer ko premium VIP Digital Pass milta hai jisme 4-digit PIN hota hai. Wo 1 click me WhatsApp par bhejta hai aur Google Calendar me save karta hai.',
+          chips: ['PIN 4829', 'WhatsApp Share', 'Google Calendar']
+        },
+        {
+          badge: 'STEP 5 • LIVE QUEUE MANAGER',
+          title: 'PIN Verify, Walk-in & Today’s Cash',
+          tag: '₹1,680 Today',
+          desc: 'Barber ke phone par turant alert aata hai. Customer aane par barber PIN 4829 match karta hai, walk-in customers add karta hai, aur Done dabate hi Today’s Cash update ho jata hai.',
+          chips: ['Verify PIN Modal', '+ Add Walk-in', 'Today’s Cash KPI']
+        },
+        {
+          badge: 'STEP 6 • GROWTH & RECURRING',
+          title: '30-Day Reminders & ₹19/mo Auto Lock',
+          tag: '₹19 / month',
+          desc: '30 din baad purane customers ko 1 click me WhatsApp reminder jata hai. Aur agar shop owner ₹19/month renew na kare to app me auto UPI Renewal Lock aa jata hai.',
+          chips: ['Purane Grahak Bulayein', '1-Click WhatsApp', '₹19/mo UPI Lock']
+        }
+      ];
+
+      var stepBtns = document.querySelectorAll('.flow-step-btn');
+      var flowBadge = document.getElementById('flow-badge');
+      var flowTitle = document.getElementById('flow-screen-title');
+      var flowTag = document.getElementById('flow-screen-tag');
+      var flowDesc = document.getElementById('flow-screen-desc');
+      var flowChips = document.getElementById('flow-screen-chips');
+      var flowNext = document.getElementById('flow-next-btn');
+      var currentStep = 0;
+
+      function renderStep(idx) {
+        currentStep = idx;
+        var d = flowData[idx];
+        flowBadge.textContent = d.badge;
+        flowTitle.textContent = d.title;
+        flowTag.textContent = d.tag;
+        flowDesc.textContent = d.desc;
+        flowChips.innerHTML = d.chips.map(function (c) {
+          return '<span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface">' + c + '</span>';
+        }).join('');
+
+        stepBtns.forEach(function (btn, i) {
+          var active = i === idx;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'flow-step-btn text-left bg-surface-container-lowest border-2 border-primary rounded-md p-gutter-md shadow-sm flex items-start gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-0.5'
+            : 'flow-step-btn text-left bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-0.5';
+          var numEl = btn.querySelector('span');
+          if (numEl) {
+            numEl.className = active
+              ? 'font-label text-label-md w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0'
+              : 'font-label text-label-md w-7 h-7 rounded-full bg-surface-container text-on-surface flex items-center justify-center shrink-0';
+          }
+        });
+      }
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderStep(parseInt(btn.getAttribute('data-flow-step'), 10));
+        });
+      });
+
+      if (flowNext) {
+        flowNext.addEventListener('click', function () {
+          renderStep((currentStep + 1) % flowData.length);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
